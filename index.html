@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yiğit Asaf | Minecraft Spiderman 🎂</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 100vw;
+    height: 100vh;
+    font-family: monospace;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        #1b5e20 0px,
+        #1b5e20 40px,
+        #2e7d32 40px,
+        #2e7d32 80px
+      );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: #0d47a1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(24px, 6vw, 52px);
+    color: #ff1744;
+    text-shadow: 4px 4px #000;
+  }
+
+  .cake {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    background: #b71c1c;
+    border: 6px solid #000;
+    box-shadow: inset 0 0 0 6px #1565c0;
+    image-rendering: pixelated;
+  }
+
+  /* Pixel Spider */
+  .spider {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+  }
+
+  .candles {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+  }
+
+  .candle {
+    width: 14px;
+    height: 36px;
+    background: #eee;
+    border: 3px solid #000;
+    position: relative;
+  }
+
+  .flame {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 16px;
+    background: orange;
+    border: 3px solid #000;
+    animation: flicker 0.2s infinite alternate;
+  }
+
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to   { transform: translateX(-50%) scale(0.85); }
+  }
+
+  .off .flame { opacity: 0; animation: none; }
+
+  .message {
+    font-size: clamp(16px, 4vw, 28px);
+    color: #ffeb3b;
+    min-height: 1.5em;
+    text-shadow: 2px 2px #000;
+  }
+
+  .hint {
+    opacity: 0.9;
+  }
+
+  /* Pixel duman */
+  .smoke {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ccc;
+    border: 2px solid #000;
+    animation: smokeUp 1.8s forwards;
+  }
+
+  @keyframes smokeUp {
+    to {
+      transform: translateY(-60px);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+  <h1>İyi Ki Doğdun Yiğit Asaf!</h1>
+
+  <div class="cake">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="spider">🕷️</div>
+  </div>
+
+  <div class="message" id="message"></div>
+  <div class="hint">🖱️ Dokun → Mumları Üfle (Minecraft içindesin!)</div>
+</div>
+
+<script>
+  let blown = false;
+  const screen = document.getElementById("screen");
+  const candles = document.querySelectorAll(".candle");
+  const message = document.getElementById("message");
+
+  screen.addEventListener("click", () => {
+    if (blown) return;
+    blown = true;
+
+    candles.forEach(c => {
+      c.classList.add("off");
+
+      const smoke = document.createElement("div");
+      smoke.className = "smoke";
+      c.appendChild(smoke);
+      setTimeout(() => smoke.remove(), 1800);
+    });
+
+    message.innerText =
+      "🎉 Mumlar söndü! Minecraft dünyasında nice yıllara Yiğit Asaf! 🧱🕷️🎂";
+  });
+</script>
+
+</body>
+</html>
